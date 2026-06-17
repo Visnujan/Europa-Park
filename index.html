@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0">
+<title>Europa Park</title>
+<meta name="description" content="Trip guide for Europa Park — Luzern crew, Wednesday">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Europa Park">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@300;400;500;600&family=Noto+Sans+Tamil:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  color-scheme: light only;
+  --bg:#FFFFFF;
+  --ink:#222222;
+  --pistachio:#8FAE7D;
+  --pistachio-dark:#5C7A4E;
+  --pistachio-bg:#F0F5EC;
+  --good:#5C7A4E;
+  --good-bg:#F0F5EC;
+  --warn:#A33A3A;
+  --warn-bg:#FBEDED;
+  --gold:#8A6D1E;
+  --gold-bg:#FBF5E6;
+  --mut:#5C5C5C;
+  --dim:#9A9A9A;
+  --bd:#E0E5DC;
+  --surf:#F7F9F5;
+}
+html,body{background:#FFFFFF;color-scheme:light only}
+html{background-color:#FFFFFF!important}
+body,.pg,.hdr,.tabs,.stat,.tc,.lic{background-color:#FFFFFF!important}
+.brow,.btot{background-color:#FFFFFF!important}
+body{font-family:'DM Sans',sans-serif;color:var(--ink);max-width:480px;margin:0 auto;padding-bottom:90px;min-height:100vh;font-size:14px;line-height:1.5;background:var(--bg)}
+
+/* LANGUAGE SWITCHING */
+.en,.ta{display:none}
+body.lang-en .en{display:inline}
+body.lang-ta .ta{display:inline}
+.en-b,.ta-b{display:none}
+body.lang-en .en-b{display:block}
+body.lang-ta .ta-b{display:block}
+
+/* HEADER */
+.hdr{background:var(--bg);padding:20px 18px 12px;border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:50}
+.hdr-row{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px}
+.brand{font-family:'Playfair Display',serif;font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--ink)}
+.brand-sub{font-size:11px;color:var(--mut);font-weight:400;margin-top:2px}
+.clock{text-align:right}
+.clk-t{font-family:'Playfair Display',serif;font-size:32px;font-weight:600;color:var(--ink);line-height:1;letter-spacing:-1px}
+.clk-l{font-size:9px;color:var(--mut);text-align:right;margin-top:3px;letter-spacing:.8px;text-transform:uppercase;min-height:13px;font-weight:600}
+.phase{font-family:'Playfair Display',serif;font-style:italic;font-size:12px;color:var(--ink);padding:9px 0 10px;border-top:1px solid var(--bd);display:flex;align-items:center;gap:8px}
+.phase.open{color:var(--pistachio-dark)}.phase.golden{color:var(--gold)}.phase.urgent{color:var(--warn)}
+.pdot{width:6px;height:6px;border-radius:50%;background:var(--dim);flex-shrink:0}
+.phase.open .pdot{background:var(--pistachio-dark)}.phase.golden .pdot{background:var(--gold)}.phase.urgent .pdot{background:var(--warn)}
+.hdr-bot{display:flex;align-items:center;justify-content:space-between}
+.ltog{display:flex;border:1.5px solid var(--pistachio-dark);border-radius:6px;overflow:hidden}
+.lb{font-size:11px;font-weight:600;padding:6px 13px;border:none;background:var(--bg);color:var(--pistachio-dark);cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s;letter-spacing:.3px}
+.lb.on{background:var(--pistachio-dark);color:var(--bg)}
+.lb:not(:last-child){border-right:1.5px solid var(--pistachio-dark)}
+.htag{font-size:10px;color:var(--mut);letter-spacing:.5px;text-transform:uppercase;font-weight:600}
+
+/* TABS */
+.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:rgba(255,255,255,.98);backdrop-filter:blur(20px);border-top:1px solid var(--bd);display:flex;z-index:100;padding:8px 0 16px}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px;cursor:pointer;border:none;background:none;color:var(--dim);font-family:'DM Sans',sans-serif;transition:color .15s}
+.tab.on{color:var(--pistachio-dark)}
+.tdot{width:4px;height:4px;border-radius:50%;background:transparent;transition:background .2s,transform .2s;margin-bottom:1px}
+.tab.on .tdot{background:var(--pistachio-dark);transform:scale(1.3)}
+.tlbl{font-size:9px;font-weight:700;letter-spacing:.6px;text-transform:uppercase}
+body.lang-ta .tlbl{font-family:'Noto Sans Tamil',sans-serif;font-size:10px;letter-spacing:0}
+
+/* PAGES */
+.pg{display:none;padding:18px 18px 10px;animation:fi .18s ease}
+.pg.on{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(2px)}to{opacity:1;transform:translateY(0)}}
+
+/* TYPOGRAPHY */
+.ey{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--pistachio-dark);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.ey::after{content:'';flex:1;height:1px;background:var(--bd)}
+body.lang-ta .ey{font-family:'Noto Sans Tamil',sans-serif;letter-spacing:0;font-size:11px}
+.sh{font-family:'Playfair Display',serif;font-size:16px;font-weight:600;color:var(--ink);margin:16px 0 10px}
+body.lang-ta .sh{font-family:'Noto Sans Tamil',sans-serif;font-size:15px}
+.hr{height:1px;background:var(--bd);margin:16px 0}
+
+/* NOTICES */
+.notice{border-left:3px solid var(--pistachio-dark);background:var(--surf);padding:11px 13px;margin-bottom:10px;font-size:13px;line-height:1.65;color:var(--ink)}
+.notice strong{color:var(--ink);font-weight:700}
+.notice.g{border-color:var(--good);background:var(--good-bg)}
+.notice.w{border-color:var(--warn);background:var(--warn-bg)}
+.notice.o{border-color:var(--gold);background:var(--gold-bg)}
+body.lang-ta .notice{font-family:'Noto Sans Tamil',sans-serif}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--bd);border:1px solid var(--bd);margin-bottom:18px}
+.stat{background:var(--bg);padding:14px 8px;text-align:center}
+.sv{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--ink);line-height:1}
+.sl{font-size:10px;color:var(--mut);margin-top:4px;font-weight:600;line-height:1.3}
+body.lang-ta .sl{font-family:'Noto Sans Tamil',sans-serif}
+
+/* BUDGET */
+.brow{display:flex;justify-content:space-between;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--bd);font-size:13px;gap:8px}
+.brow:last-of-type{border:none}
+.bl{color:var(--ink);font-weight:400;flex:1}
+.bv{font-weight:700;color:var(--ink);flex-shrink:0}
+.btot{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0 0;border-top:2px solid var(--pistachio-dark);margin-top:4px}
+.btl{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ink)}
+.btv{font-family:'Playfair Display',serif;font-size:22px;color:var(--pistachio-dark);font-weight:700}
+body.lang-ta .brow,.lang-ta .bl,.lang-ta .btl{font-family:'Noto Sans Tamil',sans-serif}
+
+/* NEW 2026 PANEL */
+.n26{background:var(--pistachio-bg);border:1px solid var(--pistachio);border-left-width:3px;border-left-color:var(--pistachio-dark);padding:13px 15px;margin-bottom:16px}
+.n26l{font-size:9px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--pistachio-dark);margin-bottom:5px}
+.n26t{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--ink);margin-bottom:5px}
+.n26b{font-size:12px;color:var(--ink);line-height:1.65;font-weight:400}
+.n26b strong{color:var(--ink);font-weight:700}
+body.lang-ta .n26t{font-family:'Noto Sans Tamil',sans-serif;font-size:14px}
+body.lang-ta .n26b{font-family:'Noto Sans Tamil',sans-serif}
+
+/* TIMELINE */
+.tline{position:relative;padding-left:24px}
+.tline::before{content:'';position:absolute;left:4px;top:8px;bottom:0;width:1px;background:var(--bd)}
+.tb{position:relative;margin-bottom:22px}
+.tmark{position:absolute;left:-21px;top:4px;width:11px;height:11px;border-radius:50%;border:2px solid var(--pistachio-dark);background:var(--bg)}
+.tmark.s{border-color:var(--good);background:var(--good)}.tmark.g{border-color:var(--gold);background:var(--gold)}.tmark.t{border-color:var(--warn);background:var(--warn)}
+.tt{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--mut);margin-bottom:3px}
+.tt.g{color:var(--gold)}.tt.t{color:var(--warn)}
+.th{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--ink);margin-bottom:6px}
+.tp{font-size:13px;color:var(--ink);line-height:1.65;font-weight:400}
+.tp strong{color:var(--ink);font-weight:700}
+body.lang-ta .tt{font-family:'Noto Sans Tamil',sans-serif;letter-spacing:0;font-size:11px}
+body.lang-ta .th{font-family:'Noto Sans Tamil',sans-serif;font-size:14px}
+body.lang-ta .tp{font-family:'Noto Sans Tamil',sans-serif;font-size:13px}
+
+/* TOGETHER BOX */
+.tog{background:var(--pistachio-bg);border-left:3px solid var(--pistachio-dark);padding:9px 12px;margin-top:9px;font-size:13px;color:var(--ink);line-height:1.65;font-weight:400}
+.togl{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--pistachio-dark);margin-bottom:4px}
+.tog strong{color:var(--ink);font-weight:700}
+body.lang-ta .tog,.lang-ta .togl{font-family:'Noto Sans Tamil',sans-serif;letter-spacing:0;font-size:12px}
+
+/* PLAN TOGGLE */
+.ptog{display:flex;margin:9px 0;border:1.5px solid var(--pistachio-dark);border-radius:6px;overflow:hidden}
+.pb{flex:1;padding:8px 6px;border:none;background:var(--bg);color:var(--pistachio-dark);font-size:11px;font-weight:600;font-family:'DM Sans',sans-serif;cursor:pointer;text-align:center;transition:all .15s;line-height:1.3}
+.pb:not(:last-child){border-right:1.5px solid var(--pistachio-dark)}
+.pb.on{background:var(--pistachio-dark);color:var(--bg)}
+body.lang-ta .pb{font-family:'Noto Sans Tamil',sans-serif;font-size:12px}
+.pa,.px{display:none}.pa.on,.px.on{display:block}
+
+/* TWO COLUMNS */
+.tcols{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--bd);margin-top:9px;border:1px solid var(--bd)}
+.tc{background:var(--bg);padding:10px 11px;font-size:12px;line-height:1.6;color:var(--ink);font-weight:400}
+.tcl{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:5px;display:block;color:var(--pistachio-dark)}
+.tc strong{color:var(--ink);font-weight:700}
+body.lang-ta .tc,.lang-ta .tcl{font-family:'Noto Sans Tamil',sans-serif;letter-spacing:0;font-size:12px}
+
+/* CHECKLIST */
+.pw{margin-bottom:12px;position:relative}
+.ph{display:flex;justify-content:space-between;margin-bottom:6px}
+.pt{font-size:12px;color:var(--ink);font-weight:600}
+.pc{font-size:12px;color:var(--mut);font-weight:600}
+.ptrack{height:3px;background:var(--bd);border-radius:2px}
+.pfill{height:100%;background:var(--pistachio-dark);transition:width .3s;border-radius:2px}
+.pfill.complete{background:var(--good)!important}
+.cl{list-style:none}
+.cl li{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--bd);cursor:pointer;transition:opacity .2s,background .15s}
+.cl li:last-child{border-bottom:none}
+.cl li:active{background:var(--surf)}
+.cl li.done{opacity:.4}
+.cl li.done .cb{background:var(--pistachio-dark);border-color:var(--pistachio-dark)}
+.cl li.done .cb::after{opacity:1}
+.cl li.done .ct{text-decoration:line-through}
+.cb{width:19px;height:19px;border:1.5px solid var(--pistachio-dark);border-radius:4px;flex-shrink:0;margin-top:2px;position:relative;background:var(--bg);transition:all .15s cubic-bezier(.34,1.56,.64,1)}
+.cb::after{content:'✓';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--bg);font-weight:700;opacity:0}
+.cl li.done .cb{transform:scale(1.08)}
+.cb:active{transform:scale(.85)}
+.ct{font-size:13px;font-weight:600;color:var(--ink);line-height:1.4}
+.cn{font-size:11px;color:var(--mut);margin-top:3px;line-height:1.5;font-weight:400}
+.rst{font-size:10px;color:var(--pistachio-dark);cursor:pointer;letter-spacing:.5px;text-transform:uppercase;border-bottom:1px solid var(--pistachio-dark);display:inline-block;margin-bottom:10px;font-weight:600}
+body.lang-ta .ct{font-family:'Noto Sans Tamil',sans-serif;font-size:13px}
+body.lang-ta .cn{font-family:'Noto Sans Tamil',sans-serif;font-size:12px}
+body.lang-ta .pt,.lang-ta .rst{font-family:'Noto Sans Tamil',sans-serif;letter-spacing:0}
+
+/* RIDES */
+.frow{display:flex;margin-bottom:14px;border:1.5px solid var(--pistachio-dark);border-radius:6px;overflow:hidden}
+.fb{flex:1;border:none;border-right:1.5px solid var(--pistachio-dark);background:var(--bg);color:var(--pistachio-dark);padding:9px 2px;font-size:9px;font-family:'DM Sans',sans-serif;font-weight:700;cursor:pointer;letter-spacing:.8px;text-transform:uppercase;transition:all .15s}
+.fb:last-child{border-right:none}
+.fb.on{background:var(--pistachio-dark);color:var(--bg)}
+body.lang-ta .fb{font-family:'Noto Sans Tamil',sans-serif;letter-spacing:0;font-size:11px}
+.rc{border-bottom:1px solid var(--bd);padding:15px 0;display:none}
+.rc.on{display:block}
+.rtop{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.rdot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.rdot.g{background:var(--good)}.rdot.y{background:var(--gold)}.rdot.r{background:var(--warn)}
+.rn{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--ink);flex:1}
+body.lang-ta .rn{font-family:'Noto Sans Tamil',sans-serif;font-size:14px}
+.rch{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:7px;padding-left:16px}
+.chip{font-size:9px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;padding:3px 8px;border-radius:4px;color:var(--bg);background:var(--pistachio-dark)}
+.chip.y{background:var(--gold)}
+.chip.g{background:var(--good)}
+.chip.r{background:var(--warn)}
+.chip.b{background:var(--pistachio-dark)}
+.rd{font-size:12px;color:var(--ink);line-height:1.65;font-weight:400;padding-left:16px}
+.rd strong{color:var(--ink);font-weight:700}
+body.lang-ta .rd{font-family:'Noto Sans Tamil',sans-serif;font-size:13px}
+.knee{margin-top:10px;padding:10px 12px 10px 13px;border-top:1px solid var(--bd);border-left:3px solid var(--bd);margin-left:16px;background:var(--surf)}
+.knee.kg{border-left-color:var(--good)}
+.knee.ky{border-left-color:var(--gold)}
+.knee.kr{border-left-color:var(--warn)}
+.kneel{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px;display:block;color:var(--ink)}
+.kneet{font-size:12px;color:var(--ink);line-height:1.55;font-weight:400}
+body.lang-ta .kneel{font-family:'Noto Sans Tamil',sans-serif;letter-spacing:0;font-size:11px}
+body.lang-ta .kneet{font-family:'Noto Sans Tamil',sans-serif;font-size:13px}
+
+/* EXPANDABLE */
+.exp{border-bottom:1px solid var(--bd)}
+.exp:first-of-type,.exp.first{border-top:1px solid var(--bd)}
+.exph{display:flex;align-items:center;gap:11px;padding:14px 0;cursor:pointer;user-select:none;transition:background .15s}
+.exph:active{background:var(--surf)}
+.expic{font-size:14px;flex-shrink:0;width:18px;text-align:center;color:var(--pistachio-dark)}
+.exptl{flex:1}
+.expt{font-size:14px;font-weight:700;color:var(--ink)}
+.exps{font-size:11px;color:var(--mut);margin-top:1px;font-weight:400}
+.expc{font-size:10px;color:var(--pistachio-dark);transition:transform .2s}
+.exp.open .expc{transform:rotate(180deg)}
+.expb{display:none;padding:0 0 13px 29px;font-size:13px;color:var(--ink);line-height:1.7;font-weight:400}
+.exp.open .expb{display:block}
+.expb ul{padding-left:14px}.expb li{margin-bottom:4px}
+.expb strong{color:var(--ink);font-weight:700}
+body.lang-ta .expt,.lang-ta .exps{font-family:'Noto Sans Tamil',sans-serif}
+body.lang-ta .expb{font-family:'Noto Sans Tamil',sans-serif;font-size:13px}
+
+/* LOOSE ITEMS */
+.lg{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--bd);border:1px solid var(--bd);margin-bottom:12px}
+.lic{background:var(--bg);padding:13px 12px}
+.lie{font-size:20px;margin-bottom:6px}
+.lin{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:3px}
+.lif{font-size:12px;color:var(--ink);line-height:1.55;font-weight:400}
+body.lang-ta .lin,.lang-ta .lif{font-family:'Noto Sans Tamil',sans-serif}
+
+/* TIPS */
+.tip{padding:13px 0;border-bottom:1px solid var(--bd);display:flex;gap:12px;align-items:flex-start}
+.tip:first-of-type{border-top:1px solid var(--bd)}
+.tie{font-size:14px;flex-shrink:0;color:var(--pistachio-dark);width:16px;text-align:center;margin-top:1px;font-weight:700}
+.tit{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:3px}
+.tib{font-size:12px;color:var(--ink);line-height:1.6;font-weight:400}
+.tib strong{color:var(--ink);font-weight:700}
+body.lang-ta .tit,.lang-ta .tib{font-family:'Noto Sans Tamil',sans-serif;font-size:13px}
+
+/* CONTACTS */
+.cl2{list-style:none}
+.cl2 li{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--bd);gap:8px}
+.cl2 li:last-child{border-bottom:none}
+.cll{font-size:10px;color:var(--mut);font-weight:600;flex-shrink:0}
+.clv{font-size:12px;color:var(--ink);text-align:right;word-break:break-all;font-weight:600}
+body.lang-ta .cll{font-family:'Noto Sans Tamil',sans-serif}
+
+/* INTERACTIVE */
+.tab{transition:color .15s,transform .1s}
+.tab:active{transform:scale(.92)}
+.fb,.pb,.lb{transition:all .15s;-webkit-tap-highlight-color:transparent}
+.fb:active,.pb:active,.lb:active{transform:scale(.96)}
+.rc{transition:background .15s}
+
+.toast{
+  position:fixed;bottom:100px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:var(--pistachio-dark);color:var(--bg);padding:10px 18px;border-radius:6px;
+  font-size:12px;font-weight:700;opacity:0;pointer-events:none;
+  transition:all .25s cubic-bezier(.34,1.56,.64,1);z-index:200;
+  max-width:90%;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  box-shadow:0 4px 16px rgba(0,0,0,.15);
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+body.lang-ta .toast{font-family:'Noto Sans Tamil',sans-serif}
+</style>
+</head>
+<body class="lang-en">
+<script>
+document.documentElement.style.backgroundColor = '#FFFFFF';
+document.body.style.backgroundColor = '#FFFFFF';
+</script>
+<!-- HEADER -->
+<div class="hdr">
+  <div class="hdr-row">
+    <div>
+      <div class="brand">Europa Park</div>
+      <div class="brand-sub"><span class="en">Luzern · Wednesday · Four guests</span><span class="ta">லூசர்ன் · புதன்கிழமை · நால்வர்</span></div>
+    </div>
+    <div class="clock"><div class="clk-t" id="clk">--:--</div><div class="clk-l" id="clkl">&nbsp;</div></div>
+  </div>
+  <div class="phase" id="phase"><span class="pdot"></span><em id="ptxt">…</em></div>
+  <div class="hdr-bot">
+    <div class="ltog">
+      <button class="lb on" onclick="setLang('en',this)">EN</button>
+      <button class="lb" onclick="setLang('ta',this)">தமிழ்</button>
+    </div>
+    <span class="htag"><span class="en">Trip Guide 2026</span><span class="ta">பயண வழிகாட்டி 2026</span></span>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <button class="tab on" onclick="goTab('today',this)"><div class="tdot"></div><span style="font-size:16px">◈</span><span class="tlbl"><span class="en">Today</span><span class="ta">இன்று</span></span></button>
+  <button class="tab" onclick="goTab('prep',this)"><div class="tdot"></div><span style="font-size:16px">◻</span><span class="tlbl"><span class="en">Prepare</span><span class="ta">தயார்</span></span></button>
+  <button class="tab" onclick="goTab('rides',this)"><div class="tdot"></div><span style="font-size:16px">◎</span><span class="tlbl"><span class="en">Rides</span><span class="ta">சவாரிகள்</span></span></button>
+  <button class="tab" onclick="goTab('access',this)"><div class="tdot"></div><span style="font-size:16px">◇</span><span class="tlbl"><span class="en">Access</span><span class="ta">அணுகல்</span></span></button>
+  <button class="tab" onclick="goTab('tips',this)"><div class="tdot"></div><span style="font-size:16px">◉</span><span class="tlbl"><span class="en">Tips</span><span class="ta">குறிப்புகள்</span></span></button>
+</div>
+
+<!-- TODAY -->
+<div id="pg-today" class="pg on">
+  <div class="stats">
+    <div class="stat"><div class="sv">1h 50</div><div class="sl"><span class="en">Drive from Luzern</span><span class="ta">லூசர்னிலிருந்து</span></div></div>
+    <div class="stat"><div class="sv">9:00</div><div class="sl"><span class="en">Park opens</span><span class="ta">பூங்கா திறக்கும்</span></div></div>
+    <div class="stat"><div class="sv">Wed</div><div class="sl"><span class="en">Quietest day</span><span class="ta">அமைதியான நாள்</span></div></div>
+  </div>
+
+  <div class="n26">
+    <div class="n26l"><span class="en">New for 2026</span><span class="ta">2026 புதியது</span></div>
+    <div class="n26t"><span class="en">Monaco — The 18th Country</span><span class="ta">மொனாக்கோ — 18வது நாடு</span></div>
+    <div class="n26b">
+      <span class="en">Silver Star now sits inside a brand-new Monaco-themed area: Monte Carlo Casino recreation, <strong>Prince Albert II's private F1 car collection</strong>, Mediterranean gardens and Riviera dining. Beautiful to explore slowly — ideal for the mobility group.</span>
+      <span class="ta">Silver Star இப்போது புதிய மொனாக்கோ பகுதியில்: Monte Carlo கேசினோ, <strong>இளவரசர் ஆல்பர்ட் II இன் F1 கார் தொகுப்பு</strong>, மத்தியதரைக்கடல் தோட்டங்கள். மெதுவாக சுற்றி பார்க்க அழகானது — முழங்கால் குழுவிற்கு சிறந்தது.</span>
+    </div>
+  </div>
+
+  <div class="ey"><span class="en">Budget estimate</span><span class="ta">செலவு மதிப்பீடு</span></div>
+  <div class="brow"><span class="bl"><span class="en">4 adult tickets, online, Wednesday</span><span class="ta">4 பெரியோர் டிக்கெட், ஆன்லைன்</span></span><span class="bv">~€268</span></div>
+  <div class="brow"><span class="bl"><span class="en">Gate surcharge if not pre-booked</span><span class="ta">முன்பதிவு இல்லாவிட்டால்</span></span><span class="bv">+€40</span></div>
+  <div class="brow"><span class="bl"><span class="en">Parking (pre-booked online)</span><span class="ta">வாகன நிறுத்தம்</span></span><span class="bv">€10</span></div>
+  <div class="brow"><span class="bl"><span class="en">Wheelchair + deposit</span><span class="ta">சக்கர நாற்காலி + வைப்பு</span></span><span class="bv">€3 + €50</span></div>
+  <div class="brow"><span class="bl"><span class="en">Food (bring packed lunch)</span><span class="ta">உணவு (சுமந்து வரலாம்)</span></span><span class="bv">~€20–40</span></div>
+  <div class="btot"><span class="btl"><span class="en">Estimated total</span><span class="ta">மொத்த செலவு</span></span><span class="btv">~€350</span></div>
+
+  <div class="hr"></div>
+  <div class="notice g"><strong><span class="en">Wednesday</span><span class="ta">புதன்கிழமை</span></strong> — <span class="en">statistically the quietest day. Avg 14-min waits vs 19 on Saturdays. Check school holidays for Germany, France and Switzerland.</span><span class="ta">புள்ளியியல் ரீதியாக மிகவும் அமைதியான நாள். சராசரி 14 நிமிட காத்திருப்பு vs சனிக்கிழமை 19 நிமிடம். ஜெர்மனி, பிரான்ஸ், சுவிட்சர்லாந்து பள்ளி விடுமுறை சரிபார்க்கவும்.</span></div>
+  <div class="notice o"><strong><span class="en">Packed food permitted.</span><span class="ta">வெளி உணவு அனுமதி.</span></strong> <span class="en">Picnic areas in the German section, Balthasar Castle garden and near Wodan. Bottled water inside ~€4 — bring frozen bottles.</span><span class="ta">ஜெர்மன் பகுதி, பால்தாசர் தோட்டம், வோடான் அருகில் பிக்னிக் இடங்கள். உறைந்த பாட்டில்கள் கொண்டு வாருங்கள்.</span></div>
+  <div class="notice w"><strong>Eatrenalin</strong> — <span class="en">closed Wednesdays. Open Thursday–Monday only.</span><span class="ta">புதன்கிழமை மூடப்பட்டிருக்கும். வியாழன்–திங்கள் மட்டும்.</span></div>
+
+  <div class="hr"></div>
+  <div class="ey"><span class="en">Day plan — all four together</span><span class="ta">நாள் திட்டம் — நால்வரும் சேர்ந்து</span></div>
+
+  <div class="tline">
+    <div class="tb"><div class="tmark s"></div>
+      <div class="tt"><span class="en">06:45 — Depart</span><span class="ta">06:45 — புறப்படுங்கள்</span></div>
+      <div class="th"><span class="en">Leave Luzern</span><span class="ta">லூசர்னிலிருந்து கிளம்புங்கள்</span></div>
+      <div class="tp"><span class="en">A2 toward Basel → A5 → exit 57b Rust. ~190 km, 1h 50min. <strong>Swiss vignette (CHF 40) required on A2</strong> — confirm before leaving. No German emissions sticker needed: Rust is outside any low-emission zone.</span><span class="ta">A2 பேசல் → A5 → வெளியேற்றம் 57b ரஸ்ட். ~190 கிமீ, 1 மணி 50 நிமிடம். <strong>சுவிஸ் வின்யட் (CHF 40) A2-ல் தேவை</strong> — புறப்படுமுன் சரிபார்க்கவும். ஜெர்மன் sticker தேவையில்லை.</span></div>
+    </div>
+
+    <div class="tb"><div class="tmark s"></div>
+      <div class="tt"><span class="en">08:30 — Arrival</span><span class="ta">08:30 — வருகை</span></div>
+      <div class="th"><span class="en">Drop off at entrance first</span><span class="ta">முதலில் நுழைவாயிலில் இறக்கவும்</span></div>
+      <div class="tp"><span class="en"><strong>Drive to the entrance drop-off zone before parking.</strong> Mobility group steps out with all bags, walks in, collects wheelchair. Driver parks (~5 min walk back). Saves the knee group 500m of walking before the day begins.</span><span class="ta"><strong>நிறுத்துமுன் நுழைவாயில் drop-off zone-ல் நிறுத்தவும்.</strong> முழங்கால் குழு பைகளுடன் இறங்கி சக்கர நாற்காலி எடுக்கட்டும். ஓட்டுநர் பின்னர் நிறுத்தலாம். நாள் தொடங்குமுன் 500 மீட்டர் நடை சேமிக்கிறது.</span></div>
+    </div>
+
+    <div class="tb"><div class="tmark t"></div>
+      <div class="tt t"><span class="en">09:00 — Park opens · Critical</span><span class="ta">09:00 — பூங்கா திறக்கிறது · முக்கியம்</span></div>
+      <div class="th"><span class="en">Two actions at once</span><span class="ta">ஒரே நேரத்தில் இரண்டு செயல்கள்</span></div>
+      <div class="tcols">
+        <div class="tc"><span class="tcl b"><span class="en">Young guys</span><span class="ta">இளைஞர்கள்</span></span><span class="en">App → VirtualLine → book Voltron. Slots fill in 5 min. Phone unlocked before gates open.</span><span class="ta">செயலி → VirtualLine → Voltron பதிவு. 5 நிமிடத்தில் நிரம்பும். கதவு திறப்பதற்கு முன் தொலைபேசி தயாராக இருக்கட்டும்.</span></div>
+        <div class="tc"><span class="tcl p"><span class="en">Mobility group</span><span class="ta">முழங்கால் குழு</span></span><span class="en">Wheelchair pickup at entrance (€50 cash). Then Info Tower, French area → Green Card attempt.</span><span class="ta">நுழைவாயிலில் சக்கர நாற்காலி (€50 பணம்). பின் பிரெஞ்சு பகுதி Info Tower → Green Card முயற்சி.</span></div>
+      </div>
+    </div>
+
+    <div class="tb"><div class="tmark s"></div>
+      <div class="tt"><span class="en">09:10 — First ride together</span><span class="ta">09:10 — முதல் சவாரி சேர்ந்து</span></div>
+      <div class="th"><span class="en">Voletarium — all four</span><span class="ta">Voletarium — நால்வரும்</span></div>
+      <div class="tp"><span class="en">While Voltron VirtualLine loads, go to Voletarium — everyone rides. Flying theatre, lift access, zero physical impact. Award-winning. Short queue at opening.</span><span class="ta">Voltron VirtualLine-க்காக காத்திருக்கும்போது Voletarium செல்லுங்கள் — நால்வரும் சவாரி செய்யலாம். பறக்கும் அரங்கம், தூக்கி அணுகல், எந்த உடல் அழுத்தமும் இல்லை. பல விருதுகள்.</span></div>
+      <div class="tog"><div class="togl"><span class="en">Together</span><span class="ta">சேர்ந்து</span></div><span class="en">Voletarium → walk toward Monaco area as a group → young guys split for Voltron when slot activates. Mobility group explores Monaco gardens and F1 exhibition.</span><span class="ta">Voletarium → மொனாக்கோ பகுதி நோக்கி சேர்ந்து நடக்கவும் → VirtualLine slot-ல் இளைஞர்கள் Voltron செல்லுங்கள். முழங்கால் குழு மொனாக்கோ தோட்டம் மற்றும் F1 காட்சி சுற்றுகிறார்கள்.</span></div>
+    </div>
+
+    <div class="tb"><div class="tmark g"></div>
+      <div class="tt g"><span class="en">09:30 — Voltron</span><span class="ta">09:30 — Voltron</span></div>
+      <div class="th"><span class="en">Choose your plan</span><span class="ta">திட்டம் தேர்வு செய்யுங்கள்</span></div>
+      <div class="ptog">
+        <button class="pb on" onclick="sp('v',0,this)"><span class="en">Plan A — mobility group waits</span><span class="ta">திட்டம் A — முழங்கால் குழு காத்திருக்கும்</span></button>
+        <button class="pb" onclick="sp('v',1,this)"><span class="en">Plan B — all try Voltron</span><span class="ta">திட்டம் B — நால்வரும் முயற்சிக்கிறோம்</span></button>
+      </div>
+      <div id="v-a" class="pa on"><div class="notice g"><strong><span class="en">Plan A.</span><span class="ta">திட்டம் A.</span></strong> <span class="en">Young guys ride Voltron (7 inversions, intense). Mobility group explores Croatia area — café and a <strong>viewing platform to watch from outside</strong>. ~25 min. Young guys chain next VirtualLine slot immediately on scanning in.</span><span class="ta">இளைஞர்கள் Voltron சவாரி (7 தலைகீழ் சுழற்சிகள், மிகவும் தீவிரம்). முழங்கால் குழு கொரேஷியா பகுதி — காபி மற்றும் <strong>வெளியிலிருந்து சவாரி பார்க்க காட்சி மேடை</strong>. ~25 நிமிடம்.</span></div></div>
+      <div id="v-b" class="px"><div class="notice w"><strong><span class="en">Plan B — only if knees feel good.</span><span class="ta">திட்டம் B — முழங்கால் நன்றாக இருந்தால் மட்டும்.</span></strong> <span class="en">7 inversions and multi-launch. Intense for any rider. Doctor's clearance required. Step-free lift access available. Any doubt — use Plan A.</span><span class="ta">7 தலைகீழ் சுழற்சிகள். மிகவும் தீவிரம். மருத்துவர் அனுமதி தேவை. சந்தேகம் இருந்தால் திட்டம் A பயன்படுத்தவும்.</span></div></div>
+    </div>
+
+    <div class="tb"><div class="tmark s"></div>
+      <div class="tt"><span class="en">11:00 — Silver Star + Monaco</span><span class="ta">11:00 — Silver Star + மொனாக்கோ</span></div>
+      <div class="th"><span class="en">All four in Monaco together</span><span class="ta">நால்வரும் மொனாக்கோவில் சேர்ந்து</span></div>
+      <div class="tp"><span class="en"><strong>Silver Star is smooth — no inversions, pure speed.</strong> The Monaco queue is now a promenade through Mediterranean gardens with Prince Albert II's F1 car on display. Mobility group browses while young guys ride, then tries Silver Star if knees allow.</span><span class="ta"><strong>Silver Star மிகவும் சீரானது — தலைகீழ் சுழற்சிகள் இல்லை, வேகம் மட்டும்.</strong> மொனாக்கோ வரிசை இப்போது இளவரசர் ஆல்பர்ட் II இன் F1 கார் காட்சியுடன் உலாவலாகும். இளைஞர்கள் சவாரி செய்யும்போது முழங்கால் குழு சுற்றிப் பார்க்கலாம்.</span></div>
+      <div class="tog"><div class="togl"><span class="en">Together in Monaco</span><span class="ta">மொனாக்கோவில் சேர்ந்து</span></div><span class="en">Browse Monaco together → young guys ride Silver Star → mobility group attempts it if knees allow → everyone at the F1 exhibition.</span><span class="ta">மொனாக்கோவை சேர்ந்து சுற்றுங்கள் → இளைஞர்கள் Silver Star → முழங்கால் குழு விரும்பினால் முயற்சிக்கலாம் → F1 காட்சியில் அனைவரும்.</span></div>
+    </div>
+
+    <div class="tb"><div class="tmark t"></div>
+      <div class="tt t"><span class="en">12:00–14:00 · Golden window</span><span class="ta">12:00–14:00 · தங்க நேரம்</span></div>
+      <div class="th"><span class="en">Lowest queues all day</span><span class="ta">நாளின் மிகக் குறைந்த காத்திருப்பு</span></div>
+      <div class="tp"><span class="en"><strong>Mobility group:</strong> sit, eat, rest. Food Loop in Luxembourg (food arrives by mini roller coaster!), Colosseo restaurant, or picnic.<br><br><strong>Young guys: do not sit yet.</strong> Queues drop while everyone else eats. Single rider on Wodan or Blue Fire near-zero. Rejoin at 13:30.</span><span class="ta"><strong>முழங்கால் குழு:</strong> அமருங்கள், சாப்பிடுங்கள், ஓய்வெடுங்கள். Food Loop (Luxembourg — உணவு மினி ரோலர் கோஸ்டரில் வருகிறது!), Colosseo, அல்லது பிக்னிக்.<br><br><strong>இளைஞர்கள்: இப்போது அமர வேண்டாம்.</strong> வரிசைகள் குறையும். Single rider கிட்டத்தட்ட சூன்யம். 13:30-ல் சந்திக்கவும்.</span></div>
+    </div>
+
+    <div class="tb"><div class="tmark s"></div>
+      <div class="tt"><span class="en">13:30 — Regroup</span><span class="ta">13:30 — மீண்டும் சேர்க்கவும்</span></div>
+      <div class="th"><span class="en">Lunch together, then Grand Prix EDventure</span><span class="ta">சேர்ந்து சாப்பிட்டு, Grand Prix EDventure</span></div>
+      <div class="tp"><span class="en">Everyone eats together. After: <strong>Grand Prix EDventure</strong> — interactive 3D shooting across 10 scenes, everyone competes. 6 min, step-free, all four ride. Won Most Popular Attraction 2025.</span><span class="ta">நால்வரும் சேர்ந்து சாப்பிடுங்கள். பின்: <strong>Grand Prix EDventure</strong> — 10 காட்சிகளில் 3D போட்டி, 6 நிமிடம், நால்வரும் சவாரி. 2025 மிகவும் பிரபலமான ஆர்வப்படுத்தி.</span></div>
+    </div>
+
+    <div class="tb"><div class="tmark s"></div>
+      <div class="tt"><span class="en">14:00–17:00 — Afternoon</span><span class="ta">14:00–17:00 — மதியம்</span></div>
+      <div class="th"><span class="en">Shows and group rides</span><span class="ta">காட்சிகள் மற்றும் குழு சவாரிகள்</span></div>
+      <div class="ptog">
+        <button class="pb on" onclick="sp('af',0,this)"><span class="en">Stay together</span><span class="ta">சேர்ந்திருங்கள்</span></button>
+        <button class="pb" onclick="sp('af',1,this)"><span class="en">Split briefly</span><span class="ta">சிறிது பிரியுங்கள்</span></button>
+      </div>
+      <div id="af-a" class="pa on"><div class="tog"><div class="togl"><span class="en">All four</span><span class="ta">நால்வரும்</span></div><span class="en"><strong>Ice Show</strong> (figure skating, all seated) → <strong>Spanish Arena stunt show</strong> (horses, acrobatics, 35 min) → <strong>Piraten in Batavia</strong> (calm pirate boat) → <strong>Euro-Mir</strong> (gentle spinning ride) → <strong>SNORRI 4D Cinema</strong> (new 2026). Leisurely pace.</span><span class="ta"><strong>Ice Show</strong> (பனிச் சறுக்கல், அனைவரும் அமர்ந்திருக்கலாம்) → <strong>Spanish Arena</strong> (குதிரைகள், கலாபாஜி) → <strong>Piraten in Batavia</strong> (அமைதியான படகு சவாரி) → <strong>Euro-Mir</strong> → <strong>SNORRI 4D</strong>. மெதுவான வேகம்.</span></div></div>
+      <div id="af-b" class="px">
+        <div class="tcols">
+          <div class="tc"><span class="tcl b"><span class="en">Young guys</span><span class="ta">இளைஞர்கள்</span></span><span class="en">Re-rides: Voltron (VirtualLine), Wodan, Blue Fire. Single rider for short waits.</span><span class="ta">மீண்டும் சவாரி: Voltron, Wodan, Blue Fire. குறைந்த காத்திருப்பிற்கு single rider.</span></div>
+          <div class="tc"><span class="tcl p"><span class="en">Mobility group</span><span class="ta">முழங்கால் குழு</span></span><span class="en">Ice Show + Spanish Arena + SNORRI 4D. Rest in Teatro (air-conditioned, Italian area).</span><span class="ta">Ice Show + Spanish Arena + SNORRI 4D. Teatro-ல் ஓய்வு (குளிரூட்டப்பட்டது).</span></div>
+        </div>
+        <div class="tog" style="margin-top:8px"><div class="togl"><span class="en">Regroup at 16:30</span><span class="ta">16:30-ல் சந்திக்கவும்</span></div><span class="en">Meet at Monaco area. Explore together before the park empties.</span><span class="ta">மொனாக்கோவில் சந்திக்கவும். பூங்கா காலியாவதற்கு முன் சேர்ந்து சுற்றுங்கள்.</span></div>
+      </div>
+    </div>
+
+    <div class="tb"><div class="tmark t"></div>
+      <div class="tt t"><span class="en">17:00 — Final hour</span><span class="ta">17:00 — கடைசி மணி நேரம்</span></div>
+      <div class="th"><span class="en">Near-zero queues</span><span class="ta">கிட்டத்தட்ட காத்திருப்பே இல்லை</span></div>
+      <div class="tp"><span class="en">Germans eat early and leave. Voltron and Silver Star reach minimal queues — <strong>best coaster conditions of the day.</strong> Young guys: one final re-ride. Mobility group: Monaco area, collect shopping, rest at entrance.</span><span class="ta">ஜெர்மனியர்கள் விரைவில் செல்கிறார்கள். Voltron மற்றும் Silver Star — <strong>நாளின் சிறந்த சவாரி நிலைமைகள்.</strong> இளைஞர்கள்: கடைசி சவாரி. முழங்கால் குழு: மொனாக்கோ, ஓய்வு.</span></div>
+    </div>
+
+    <div class="tb"><div class="tmark s"></div>
+      <div class="tt"><span class="en">Before leaving</span><span class="ta">கிளம்புவதற்கு முன்</span></div>
+      <div class="th"><span class="en">Exit smoothly</span><span class="ta">சரளமாக வெளியேறுங்கள்</span></div>
+      <div class="tp"><span class="en">Pay parking inside the park (not at exit barrier). Return wheelchair, collect €50 deposit. Collect shopping if bought before 15:30. Driver brings car to drop-off zone — mobility group waits at entrance.</span><span class="ta">பூங்காவிற்கு உள்ளே வாகன கட்டணம் செலுத்துங்கள். சக்கர நாற்காலி திருப்பி €50 திரும்பப் பெறுங்கள். ஓட்டுநர் நுழைவாயிலுக்கு வாகனம் கொண்டு வரட்டும்.</span></div>
+    </div>
+  </div>
+</div>
+<!-- PREPARE -->
+<div id="pg-prep" class="pg">
+  <div class="ey"><span class="en">Before you go</span><span class="ta">கிளம்புவதற்கு முன்</span></div>
+  <div class="pw"><div class="ph"><span class="pt"><span class="en">Pre-trip preparation</span><span class="ta">பயண தயாரிப்பு</span></span><span class="pc" id="pc-b">0 / 13</span></div><div class="ptrack"><div class="pfill" id="pf-b" style="width:0%"></div></div></div>
+  <span class="rst" onclick="rst('b')"><span class="en">Reset</span><span class="ta">மீட்டமை</span></span>
+  <ul class="cl" id="bl">
+    <li onclick="tick(this,'b')"><div class="cb"></div><div><div class="ct"><span class="en">Buy 4 tickets online — europapark.de</span><span class="ta">europapark.de-ல் 4 டிக்கெட் வாங்கவும்</span></div><div class="cn"><span class="en">~€67/adult on Wednesday. Saves €10 vs gate. Date-specific.</span><span class="ta">புதன்கிழமை ~€67/பெரியோர். நுழைவாயிலில் €10 அதிகம். தேதி குறிப்பிட்டது.</span></div></div></li>
+    <li onclick="tick(this,'b')"><div class="cb"></div><div><div class="ct"><span class="en">Buy €10 parking ticket online at the same time</span><span class="ta">€10 வாகன நிறுத்த டிக்கெட் ஆன்லைன்</span></div><div class="cn"><span class="en">Scan at barrier — no machine queue on arrival.</span><span class="ta">வரவில் தடை சாவியில் scan செய்யவும்.</span></div></div></li>
+    <li onclick="tick(this,'b')"><div class="cb"></div><div><div class="ct"><span class="en">Reserve wheelchair by email in advance</span><span class="ta">மின்னஞ்சல் மூலம் சக்கர நாற்காலி பதிவு</span></div><div class="cn"><span class="en">kontrolle-he@europapark.de — €3/day + €50 cash deposit. Do this weeks before.</span><span class="ta">kontrolle-he@europapark.de — வாரங்களுக்கு முன்பே செய்யவும்.</span></div></div></li>
+    <li onclick="tick(this,'b')"><div class="cb"></div><div><div class="ct"><span class="en">Download Europa Park app + create MackOne account</span><span class="ta">Europa Park செயலி + MackOne கணக்கு உருவாக்கவும்</span></div><div class="cn"><span class="en">Add all 4 tickets under one account. Test VirtualLine at home before the day.</span><span class="ta">4 டிக்கெட் ஒரு கணக்கில். VirtualLine வீட்டில் சோதிக்கவும்.</span></div></div></li>
+    <li onclick="tick(this,'b')"><div class="cb"></div><div><div class="ct"><span class="en">Confirm Swiss motorway vignette is valid</span><span class="ta">சுவிஸ் வின்யட் செல்லுபடியாகிறதா என்று சரிபார்க்கவும்</span></div><div class="cn"><span class="en">CHF 40/year. Required on the A2. Valid Dec 1 through Jan 31.</span><span class="ta">CHF 40/ஆண்டு. A2-ல் தேவை.</span></div></div></li>
+    <li onclick="tick(this,'b')"><div class="cb"></div><div><div class="ct"><span class="en">Check school holidays — Germany, France, Switzerland</span><span class="ta">பள்ளி விடுமுறை — ஜெர்மனி, பிரான்ஸ், சுவிட்சர்லாந்து</span></div><div class="cn"><span class="en">All three affect crowd levels. Avoid any overlap with your Wednesday.</span><span class="ta">மூன்றும் கூட்டத்தை பாதிக்கும். உங்கள் புதன்கிழமையுடன் சேர்வதை தவிர்க்கவும்.</span></div></div></li>
+    <li onclick="tick(this,'b')"><div class="cb"></div><div><div class="ct"><span class="en">Check weather 2–3 days before</span><span class="ta">2–3 நாட்கள் முன்பே வானிலை சரிபார்க்கவும்</span></div><div class="cn"><span class="en">Rain soaks you on outdoor rides. Have a backup date mentally ready.</span><span class="ta">மழையில் வெளி சவாரிகளில் நனைந்துவிடுவீர்கள். மாற்று தேதி யோசிக்கவும்.</span></div></div></li>
+    <li onclick="tick(this,'b')"><div class="cb"></div><div><div class="ct"><span class="en">Knee person: confirm with orthopaedic doctor</span><span class="ta">முழங்கால் நபர்: எலும்பியல் மருத்துவரிடம் கேட்கவும்</span></div><div class="cn"><span class="en">"Can I ride a smooth hypercoaster with knee OA?" — determines Plan A or B for Voltron.</span><span class="ta">"முழங்கால் OA உடன் smooth hypercoaster சவாரி செய்யலாமா?" — திட்டம் A அல்லது B தீர்மானிக்கும்.</span></div></div></li>
+    <li onclick="tick(this,'b')"><div class="cb"></div><div><div class="ct"><span class="en">Prepare €50 cash for wheelchair deposit</span><span class="ta">சக்கர நாற்காலி வைப்பிற்கு €50 பணம்</span></div><div class="cn"><span class="en">Returned at end of day. Must be cash.</span><span class="ta">நாள் முடிவில் திரும்பும். பணமாக இருக்க வேண்டும்.</span></div></div></li>
+    <li onclick="tick(this,'b')"><div class="cb"></div><div><div class="ct"><span class="en">Check show times on the app</span><span class="ta">செயலியில் காட்சி நேரங்கள் சரிபார்க்கவும்</span></div><div class="cn"><span class="en">Plan Ice Show and Spanish Arena for afternoon. Arrive 10 min early.</span><span class="ta">Ice Show மற்றும் Spanish Arena மதியம் திட்டமிடவும். 10 நிமிடம் முன்பே வாருங்கள்.</span></div></div></li>
+    <li onclick="tick(this,'b')"><div class="cb"></div><div><div class="ct"><span class="en">Set alarm for 06:45 on the day</span><span class="ta">அன்று 06:45க்கு அலாரம் வையுங்கள்</span></div><div class="cn"><span class="en">Leave 06:45 → arrive 08:30 → enter 09:00 sharp. First hour = shortest queues.</span><span class="ta">06:45 கிளம்பவும் → 08:30 வரவும் → 09:00 நுழையவும்.</span></div></div></li>
+    <li onclick="tick(this,'b')"><div class="cb"></div><div><div class="ct"><span class="en">Charge all phones and power banks</span><span class="ta">அனைத்து தொலைபேசிகளும் power bank-களும் சார்ஜ் செய்யவும்</span></div><div class="cn"><span class="en">App runs all day for VirtualLine + wait times. Dead phone = strategy ruined.</span><span class="ta">செயலி நாள் முழுவதும். சார்ஜ் இல்லாவிட்டால் திட்டம் கெடும்.</span></div></div></li>
+    <li onclick="tick(this,'b')"><div class="cb"></div><div><div class="ct"><span class="en">Prepare food and freeze water bottles</span><span class="ta">உணவு தயாரித்து தண்ணீர் பாட்டில்கள் உறைய வையுங்கள்</span></div><div class="cn"><span class="en">Sandwiches, fruit, bars. Frozen bottles stay cold all day. Outside food permitted.</span><span class="ta">சாண்ட்விச், பழங்கள். உறைந்த பாட்டில்கள் நாள் முழுவதும் குளிர்ச்சியாக இருக்கும்.</span></div></div></li>
+  </ul>
+
+  <div class="hr"></div>
+  <div class="ey"><span class="en">What to pack</span><span class="ta">என்ன கொண்டு செல்வது</span></div>
+  <div class="notice o"><strong><span class="en">Medium backpack only.</span><span class="ta">நடுத்தர பையே போதும்.</span></strong> <span class="en">Large bags are prohibited. Pack light — you carry it for ten hours.</span><span class="ta">பெரிய பைகள் தடை. குறைவாக எடுங்கள் — பத்து மணி நேரம் சுமக்க வேண்டும்.</span></div>
+  <div class="pw"><div class="ph"><span class="pt"><span class="en">Packing list</span><span class="ta">பேக்கிங் பட்டியல்</span></span><span class="pc" id="pc-p">0 / 15</span></div><div class="ptrack"><div class="pfill" id="pf-p" style="width:0%"></div></div></div>
+  <span class="rst" onclick="rst('p')"><span class="en">Reset</span><span class="ta">மீட்டமை</span></span>
+  <ul class="cl" id="pl">
+    <li onclick="tick(this,'p')"><div class="cb"></div><div><div class="ct"><span class="en">Refillable water bottles, frozen overnight</span><span class="ta">உறைந்த தண்ணீர் பாட்டில்கள்</span></div><div class="cn"><span class="en">Bottled water inside ~€4. Refill at toilet taps. Luxembourg has floor fountains.</span><span class="ta">உள்ளே ~€4. கழிவறை குழாயில் நிரப்பலாம்.</span></div></div></li>
+    <li onclick="tick(this,'p')"><div class="cb"></div><div><div class="ct"><span class="en">Packed lunch and snacks for all four</span><span class="ta">நால்வருக்கும் மதிய உணவு மற்றும் சிற்றுண்டி</span></div><div class="cn"><span class="en">Sandwiches, fruit, bars. Picnic areas available. Outside food permitted.</span><span class="ta">பிக்னிக் இடங்கள் உள்ளன. வெளி உணவு அனுமதி.</span></div></div></li>
+    <li onclick="tick(this,'p')"><div class="cb"></div><div><div class="ct"><span class="en">Light rain jacket for everyone</span><span class="ta">அனைவருக்கும் மழை ஜாக்கெட்</span></div><div class="cn"><span class="en">Water rides soak you completely, even on sunny days.</span><span class="ta">வெயில் நாளிலும் தண்ணீர் சவாரிகளில் முழுவதும் நனைந்துவிடுவீர்கள்.</span></div></div></li>
+    <li onclick="tick(this,'p')"><div class="cb"></div><div><div class="ct"><span class="en">Comfortable, broken-in walking shoes</span><span class="ta">வசதியான, அணிந்த காலணிகள்</span></div><div class="cn"><span class="en">No new shoes. No sandals. 10–15 km of walking. Blisters end trips early.</span><span class="ta">புதிய காலணிகள் வேண்டாம். 10–15 கிமீ நடக்க வேண்டியிருக்கும்.</span></div></div></li>
+    <li onclick="tick(this,'p')"><div class="cb"></div><div><div class="ct"><span class="en">Spare pair of socks per person</span><span class="ta">ஒவ்வொருவருக்கும் கூடுதல் சாக்ஸ்</span></div><div class="cn"><span class="en">Wet socks after a water ride ruin the afternoon. A 30-second change fixes it.</span><span class="ta">ஈரமான சாக்ஸ் மதியத்தை கெடுக்கும். 30 வினாடியில் மாற்றலாம்.</span></div></div></li>
+    <li onclick="tick(this,'p')"><div class="cb"></div><div><div class="ct"><span class="en">Sunscreen and a hat</span><span class="ta">சன்ஸ்கிரீன் மற்றும் தொப்பி</span></div><div class="cn"><span class="en">8+ hours outside with significant sun exposure.</span><span class="ta">8+ மணி நேரம் வெளியில். கணிசமான சூரிய ஒளி.</span></div></div></li>
+    <li onclick="tick(this,'p')"><div class="cb"></div><div><div class="ct"><span class="en">Knee brace or compression sleeve</span><span class="ta">முழங்கால் பட்டை அல்லது அழுத்த உறை</span></div><div class="cn"><span class="en">For the OA person. Wear from the start — fatigue builds slowly through the day.</span><span class="ta">OA நபருக்கு. ஆரம்பத்திலிருந்தே அணியுங்கள் — சோர்வு படிப்படியாக வருகிறது.</span></div></div></li>
+    <li onclick="tick(this,'p')"><div class="cb"></div><div><div class="ct"><span class="en">Pain relief and anti-inflammatory medication</span><span class="ta">வலி நிவாரணி மற்றும் அழற்சி எதிர்ப்பு மருந்து</span></div><div class="cn"><span class="en">Take proactively at midday — before pain builds, not after.</span><span class="ta">மதியம் முன்கூட்டியே எடுங்கள் — வலி வருவதற்கு முன்பே.</span></div></div></li>
+    <li onclick="tick(this,'p')"><div class="cb"></div><div><div class="ct"><span class="en">Medical certificate — original only</span><span class="ta">மருத்துவ சான்றிதழ் — அசல் மட்டும்</span></div><div class="cn"><span class="en">For Green Card at Info Tower. No photos or copies.</span><span class="ta">Info Tower Green Card-க்காக. நகல்கள் ஏற்றுக்கொள்ளப்படாது.</span></div></div></li>
+    <li onclick="tick(this,'p')"><div class="cb"></div><div><div class="ct"><span class="en">€50 cash for wheelchair deposit</span><span class="ta">சக்கர நாற்காலி வைப்பிற்கு €50 பணம்</span></div><div class="cn"><span class="en">Returned at end of day.</span><span class="ta">நாள் முடிவில் திரும்பும்.</span></div></div></li>
+    <li onclick="tick(this,'p')"><div class="cb"></div><div><div class="ct"><span class="en">Portable power bank</span><span class="ta">கையடக்க சார்ஜர்</span></div><div class="cn"><span class="en">VirtualLine + wait times + maps drain batteries fast.</span><span class="ta">VirtualLine மற்றும் வரைபடங்கள் சார்ஜை விரைவில் தீர்க்கும்.</span></div></div></li>
+    <li onclick="tick(this,'p')"><div class="cb"></div><div><div class="ct"><span class="en">Glasses strap for spectacle wearers</span><span class="ta">கண்ணாடி அணிவோருக்கு கட்டு</span></div><div class="cn"><span class="en">Glasses fly off on Silver Star and Voltron. €2–3 at any pharmacy.</span><span class="ta">Silver Star மற்றும் Voltron-ல் கண்ணாடி பறந்துவிடும். எந்த மருந்தகத்திலும் €2–3.</span></div></div></li>
+    <li onclick="tick(this,'p')"><div class="cb"></div><div><div class="ct"><span class="en">Zip-pocket trousers or belt pouch</span><span class="ta">ஜிப் பாக்கெட் கால்சட்டை அல்லது பெல்ட் பை</span></div><div class="cn"><span class="en">Loose items banned on all rides. Zipped pockets keep keys and phone safe.</span><span class="ta">அனைத்து சவாரிகளிலும் தளர்வான பொருட்கள் தடைசெய்யப்பட்டுள்ளன.</span></div></div></li>
+    <li onclick="tick(this,'p')"><div class="cb"></div><div><div class="ct"><span class="en">Quick-dry clothing</span><span class="ta">விரைவாக உலரும் ஆடை</span></div><div class="cn"><span class="en">Cotton dries slowly. Synthetic or merino much better for a long day.</span><span class="ta">பருத்தி மெதுவாக உலரும். நீண்ட நாளுக்கு செயற்கை நார் சிறந்தது.</span></div></div></li>
+    <li onclick="tick(this,'p')"><div class="cb"></div><div><div class="ct"><span class="en">Card and some cash</span><span class="ta">அட்டை மற்றும் கொஞ்சம் பணம்</span></div><div class="cn"><span class="en">Most places accept card. ATMs at main entrance, lake and Spanish Arena.</span><span class="ta">பெரும்பாலான இடங்கள் அட்டை ஏற்கும்.</span></div></div></li>
+  </ul>
+</div>
+<!-- RIDES -->
+<div id="pg-rides" class="pg">
+  <div class="notice g"><strong><span class="en">Knee update.</span><span class="ta">முழங்கால் புதுப்பிப்பு.</span></strong> <span class="en">With osteoarthritis and doctor's clearance, smooth steel coasters are reasonable. The bigger challenge is walking and getting in/out of seats. Use the wheelchair to move between areas. Skip Wodan regardless — wooden coasters transmit jarring forces whatever the OA grade.</span><span class="ta">மருத்துவர் அனுமதியுடன், சீரான இரும்பு சவாரிகள் சாத்தியம். பெரிய சவால் நடப்பதும் ஏறி இறங்குவதும். சக்கர நாற்காலி பயன்படுத்தவும். OA அளவு எதுவாக இருந்தாலும் Wodan தவிர்க்கவும்.</span></div>
+  <div class="frow">
+    <button class="fb on" onclick="fr('all',this)"><span class="en">All</span><span class="ta">அனைத்தும்</span></button>
+    <button class="fb" onclick="fr('must',this)"><span class="en">Must-do</span><span class="ta">கட்டாயம்</span></button>
+    <button class="fb" onclick="fr('all4',this)"><span class="en">All 4</span><span class="ta">நால்வரும்</span></button>
+    <button class="fb" onclick="fr('skip',this)"><span class="en">Skip</span><span class="ta">தவிர்க்கவும்</span></button>
+  </div>
+
+  <div class="rc on" data-c="must vl"><div class="rtop"><div class="rdot y"></div><div class="rn">Voltron Nevera</div></div><div class="rch"><span class="chip y"><span class="en">Priority 1</span><span class="ta">முன்னுரிமை 1</span></span><span class="chip b">VirtualLine</span><span class="chip"><span class="en">Single Rider</span><span class="ta">தனி சவாரி</span></span></div><div class="rd"><span class="en">World's top-rated new coaster. 7 inversions, multi-launch, 105° steepest launch. Croatia area (back of park). Book VirtualLine before gates open — slots fill in minutes. Free lockers at the entrance.</span><span class="ta">உலகின் மிக உயர்ந்த மதிப்பீட்டு புதிய சவாரி. 7 தலைகீழ் சுழற்சிகள், multi-launch, 105° மிக செங்குத்தான துவக்கம். கொரேஷியா பகுதி (பூங்காவின் பின்). கதவு திறப்பதற்கு முன் VirtualLine பதிவு செய்யவும்.</span></div><div class="knee ky"><span class="kneel y"><span class="en">Mobility group — see Plan Toggle on Today tab</span><span class="ta">முழங்கால் குழு — Today tab-ல் திட்ட மாற்றியை பாருங்கள்</span></span><span class="kneet"><span class="en">7 inversions intense for any joint. Doctor's clearance required. Viewing platform outside for those who prefer to watch.</span><span class="ta">7 தலைகீழ் சுழற்சிகள் எந்த மூட்டுக்கும் தீவிரம். மருத்துவர் அனுமதி தேவை. வெளியில் காட்சி மேடை உள்ளது.</span></span></div></div>
+
+  <div class="rc on" data-c="must"><div class="rtop"><div class="rdot y"></div><div class="rn"><span class="en">Silver Star — Monaco 2026</span><span class="ta">Silver Star — மொனாக்கோ 2026</span></div></div><div class="rch"><span class="chip y"><span class="en">Priority</span><span class="ta">முன்னுரிமை</span></span><span class="chip g"><span class="en">New area</span><span class="ta">புதிய பகுதி</span></span></div><div class="rd"><span class="en">73m, 130 km/h, 4G. Smooth — no inversions, pure speed and airtime. Now inside the Monaco area with Mediterranean gardens and Prince Albert II's F1 car in the queue. No VirtualLine — go before 11:00 or during 12:00–14:00.</span><span class="ta">73 மீட்டர், 130 கிமீ/மணி, 4G. சீரானது — தலைகீழ் சுழற்சிகள் இல்லை, வேகம் மட்டும். இப்போது மொனாக்கோ பகுதியில் இளவரசர் F1 கார் காட்சியுடன். VirtualLine இல்லை — 11:00க்கு முன் அல்லது 12:00–14:00-ல் செல்லுங்கள்.</span></div><div class="knee kg"><span class="kneel g"><span class="en">Mobility group — reasonable with clearance</span><span class="ta">முழங்கால் குழு — அனுமதியுடன் சாத்தியம்</span></span><span class="kneet"><span class="en">Smooth, no inversions. Monaco queue is now a promenade — no cramped standing. Try it if knees feel good after the morning.</span><span class="ta">சீரானது, தலைகீழ் சுழற்சிகள் இல்லை. மொனாக்கோ வரிசை இப்போது உலாவல். காலை நன்றாக இருந்தால் முயற்சிக்கவும்.</span></span></div></div>
+
+  <div class="rc on" data-c="must vl skip"><div class="rtop"><div class="rdot y"></div><div class="rn">Wodan Timburcoaster</div></div><div class="rch"><span class="chip b">VirtualLine</span><span class="chip"><span class="en">Single Rider</span><span class="ta">தனி சவாரி</span></span></div><div class="rd"><span class="en">Europe's finest wooden coaster. Wild and fast. Scandinavian area. Best hit during 12:00–14:00 via single rider for near-zero wait.</span><span class="ta">ஐரோப்பாவின் சிறந்த மர சவாரி. காட்டு, வேகமானது. ஸ்கேண்டினேவியன் பகுதி. 12:00–14:00-ல் single rider-ல் கிட்டத்தட்ட வரிசையில்லாமல்.</span></div><div class="knee kr"><span class="kneel r"><span class="en">Mobility group — skip, no exceptions</span><span class="ta">முழங்கால் குழு — தவிர்க்கவும், விதிவிலக்கு இல்லை</span></span><span class="kneet"><span class="en">Wooden coasters transmit sharp jarring shocks directly to the joints. Skip regardless of how well the knees feel.</span><span class="ta">மர சவாரிகள் மூட்டுகளுக்கு நேரடியாக கூர்மையான அதிர்வுகளை அனுப்புகின்றன. முழங்கால் எவ்வளவு நன்றாக இருந்தாலும் தவிர்க்கவும்.</span></span></div></div>
+
+  <div class="rc on" data-c="must vl"><div class="rtop"><div class="rdot y"></div><div class="rn">Blue Fire Megacoaster</div></div><div class="rch"><span class="chip b">VirtualLine</span><span class="chip"><span class="en">Single Rider</span><span class="ta">தனி சவாரி</span></span></div><div class="rd"><span class="en">0 to 100 km/h in 2.5 seconds. Smooth launch coaster. Iceland area. Step-free accessible entrance near the exit.</span><span class="ta">2.5 வினாடியில் 0 முதல் 100 கிமீ/மணி. சீரான துவக்க சவாரி. ஐஸ்லாந்து பகுதி. படிகளில்லாத அணுகல்.</span></div><div class="knee kg"><span class="kneel g"><span class="en">Mobility group — good option with clearance</span><span class="ta">முழங்கால் குழு — அனுமதியுடன் நல்ல விருப்பம்</span></span><span class="kneet"><span class="en">Smooth steel, less intense than Voltron. Step-free access. Good choice for mobility group wanting more than Eurosat.</span><span class="ta">சீரான இரும்பு, Voltron-ஐ விட குறைவான தீவிரம். படிகளில்லாத அணுகல்.</span></span></div></div>
+
+  <div class="rc on" data-c="all4 vl"><div class="rtop"><div class="rdot g"></div><div class="rn"><span class="en">Voletarium — All Four</span><span class="ta">Voletarium — நால்வரும்</span></div></div><div class="rch"><span class="chip g"><span class="en">All four</span><span class="ta">நால்வரும்</span></span><span class="chip b">VirtualLine</span></div><div class="rd"><span class="en">Flying theatre — seat tilts gently while a vast screen carries you over European landscapes. Zero physical impact, lift access. Multiple award winner. Ideal first ride: everyone rides together with a short queue at opening.</span><span class="ta">பறக்கும் அரங்கம் — இருக்கை மெதுவாக சாய்ந்து பரந்த திரை ஐரோப்பிய நிலப்பரப்பில் அழைத்துச் செல்கிறது. எந்த உடல் தாக்கமும் இல்லை. தூக்கி அணுகல். பல விருதுகள். நல்ல முதல் சவாரி — நால்வரும் சேர்ந்து.</span></div><div class="knee kg"><span class="kneel g"><span class="en">Mobility group — perfect, ideal first ride</span><span class="ta">முழங்கால் குழு — சரியானது, சிறந்த முதல் சவாரி</span></span><span class="kneet"><span class="en">Zero stress on the knees. Gradual tilting, no sudden movement. Start the day here together.</span><span class="ta">முழங்கால்களுக்கு எந்த அழுத்தமும் இல்லை. படிப்படியான சாய்வு, திடீர் அசைவு இல்லை.</span></span></div></div>
+
+  <div class="rc on" data-c="all4"><div class="rtop"><div class="rdot g"></div><div class="rn"><span class="en">Grand Prix EDventure — All Four</span><span class="ta">Grand Prix EDventure — நால்வரும்</span></div></div><div class="rch"><span class="chip g"><span class="en">All four</span><span class="ta">நால்வரும்</span></span><span class="chip g"><span class="en">New 2025</span><span class="ta">புதிய 2025</span></span></div><div class="rd"><span class="en">Interactive 3D shooting across 10 scenes — everyone competes for points. 6 min, step-free. Won Most Popular Attraction 2025. Best all-group ride in the park: competitive, fun, everyone invested.</span><span class="ta">10 காட்சிகளில் ஊடாடும் 3D இலக்கு சுடும் போட்டி — அனைவரும் புள்ளிகளுக்கு போட்டியிடுகிறோம். 6 நிமிடம், படிகளில்லாத. 2025 மிகவும் பிரபலமான ஆர்வப்படுத்தி.</span></div><div class="knee kg"><span class="kneel g"><span class="en">Mobility group — perfect post-lunch group ride</span><span class="ta">முழங்கால் குழு — மதியம் பின் சிறந்த குழு சவாரி</span></span><span class="kneet"><span class="en">Smooth gondola, fully seated, step-free. No joint stress at all.</span><span class="ta">சீரான வண்டி, முழுவதும் அமர்ந்திருந்து, படிகளில்லாத. மூட்டு அழுத்தம் இல்லவே இல்லை.</span></span></div></div>
+
+  <div class="rc on" data-c="all4 vl"><div class="rtop"><div class="rdot g"></div><div class="rn"><span class="en">Piraten in Batavia — All Four</span><span class="ta">Piraten in Batavia — நால்வரும்</span></div></div><div class="rch"><span class="chip g"><span class="en">All four</span><span class="ta">நால்வரும்</span></span><span class="chip b">VirtualLine</span></div><div class="rd"><span class="en">Slow atmospheric pirate boat dark ride. Completely calm, accessible boarding. A European classic and park institution.</span><span class="ta">மெதுவான கடல் கொள்ளையர் படகு சவாரி. முற்றிலும் அமைதியானது, அணுகக்கூடிய ஏற்றம். ஐரோப்பிய கிளாசிக்.</span></div><div class="knee kg"><span class="kneel g"><span class="en">Mobility group — no issues at all</span><span class="ta">முழங்கால் குழு — எந்த பிரச்சினையும் இல்லை</span></span><span class="kneet"><span class="en">Seated boat, zero forces. Good restful mid-afternoon option for all four.</span><span class="ta">அமர்ந்திருக்கும் படகு, சக்தி இல்லை. நால்வருக்கும் நல்ல ஓய்வான மதிய விருப்பம்.</span></span></div></div>
+
+  <div class="rc on" data-c="all4"><div class="rtop"><div class="rdot g"></div><div class="rn"><span class="en">Eurosat CanCan — All Four</span><span class="ta">Eurosat CanCan — நால்வரும்</span></div></div><div class="rch"><span class="chip g"><span class="en">Gentlest coaster</span><span class="ta">மிக மென்மையான சவாரி</span></span></div><div class="rd"><span class="en">Mildest proper coaster in the park. Enclosed, French Can-Can music, gentle curves, lift access. If the mobility group wants a coaster all four can ride together — this one.</span><span class="ta">பூங்காவின் மிகவும் மென்மையான சவாரி. மூடப்பட்ட, பிரெஞ்சு Can-Can இசை, மென்மையான வளைவுகள், தூக்கி அணுகல். நால்வரும் சேர்ந்து சவாரி விரும்பினால் இதை தேர்ந்தெடுங்கள்.</span></div><div class="knee kg"><span class="kneel g"><span class="en">Mobility group — ideal shared coaster</span><span class="ta">முழங்கால் குழு — சிறந்த பகிரப்பட்ட சவாரி</span></span><span class="kneet"><span class="en">Lightest forces in the park. All four can ride this together comfortably.</span><span class="ta">பூங்காவில் மிகவும் குறைந்த சக்தி. நால்வரும் வசதியாக சேர்ந்து சவாரி செய்யலாம்.</span></span></div></div>
+</div>
+
+<!-- ACCESS -->
+<div id="pg-access" class="pg">
+  <div class="notice g"><strong><span class="en">Europa Park is well designed for limited mobility.</span><span class="ta">Europa Park மட்டுப்படுத்தப்பட்ட நடமாட்டத்திற்கு நன்றாக வடிவமைக்கப்பட்டுள்ளது.</span></strong> <span class="en">Largely barrier-free, wheelchair spaces at every show, accessible toilets throughout, EP Express train connecting all areas.</span><span class="ta">பெரும்பாலும் தடையில்லாதது, ஒவ்வொரு காட்சியிலும் சக்கர நாற்காலி இடங்கள், EP Express train அனைத்து பகுதிகளையும் இணைக்கிறது.</span></div>
+
+  <div class="exp first">
+    <div class="exph" onclick="xp(this)"><span class="expic">◇</span><div class="exptl"><div class="expt"><span class="en">Wheelchair</span><span class="ta">சக்கர நாற்காலி</span></div><div class="exps"><span class="en">€3/day · €50 deposit · reserve in advance</span><span class="ta">€3/நாள் · €50 வைப்பு · முன்பதிவு செய்யவும்</span></div></div><span class="expc">▾</span></div>
+    <div class="expb" style="display:block"><ul>
+      <li><span class="en">Reserve: <strong>kontrolle-he@europapark.de</strong></span><span class="ta">பதிவு: <strong>kontrolle-he@europapark.de</strong></span></li>
+      <li><span class="en">Collect at main entrance. €50 cash deposit (returned at end of day).</span><span class="ta">நுழைவாயிலில் பெறவும். €50 பணம் வைப்பு (நாள் முடிவில் திரும்பும்).</span></li>
+      <li><strong><span class="en">EP Express train:</span><span class="ta">EP Express ரயில்:</span></strong> <span class="en">wheelchair-accessible, space for 2. Use this to move between areas — not walking.</span><span class="ta">சக்கர நாற்காலி அணுகல், 2 இடம். பகுதிகளுக்கு இடையே நடப்பதற்கு பதிலாக இதை பயன்படுத்தவும்.</span></li>
+      <li><span class="en">Open-air monorail: <strong>not</strong> accessible — use EP Express only.</span><span class="ta">திறந்த மோனோரெயில்: அணுகல் <strong>இல்லை</strong> — EP Express மட்டும்.</span></li>
+      <li><span class="en">Even if the OA person can walk — keep the wheelchair for the second half. Fatigue accumulates. Use it proactively.</span><span class="ta">OA நபர் நடக்கலாம் என்றாலும் — நாளின் இரண்டாம் பகுதிக்கு சக்கர நாற்காலி வையுங்கள். சோர்வு படிப்படியாக வருகிறது.</span></li>
+    </ul></div>
+  </div>
+
+  <div class="exp">
+    <div class="exph" onclick="xp(this)"><span class="expic">◈</span><div class="exptl"><div class="expt"><span class="en">The Green Card</span><span class="ta">கிரீன் கார்ட்</span></div><div class="exps"><span class="en">Priority queue access · worth attempting</span><span class="ta">முன்னுரிமை வரிசை · முயற்சிக்கவும்</span></div></div><span class="expc">▾</span></div>
+    <div class="expb"><ul>
+      <li><strong><span class="en">Info Tower, French area</span><span class="ta">Info Tower, பிரெஞ்சு பகுதி</span></strong> — <span class="en">go between 09:00 and 09:15.</span><span class="ta">09:00–09:15 இடையே செல்லவும்.</span></li>
+      <li><span class="en">Medical certificate + photo ID. <strong>Original document only.</strong></span><span class="ta">மருத்துவ சான்றிதழ் + புகைப்பட அடையாளம். <strong>அசல் மட்டும்.</strong></span></li>
+      <li><span class="en">If issued: priority entry to 6 attractions with up to 4 companions.</span><span class="ta">வழங்கப்பட்டால்: 6 ஆர்வப்படுத்திகளுக்கு முன்னுரிமை நுழைவு, 4 துணையினர் வரை.</span></li>
+      <li><span class="en">Not guaranteed with a general sick note, but frequently issued for mobility impairments.</span><span class="ta">பொதுவான சான்றிதழுடன் உத்தரவாதம் இல்லை, ஆனால் நடைமுறையில் அடிக்கடி வழங்கப்படுகிறது.</span></li>
+    </ul></div>
+  </div>
+
+  <div class="exp">
+    <div class="exph" onclick="xp(this)"><span class="expic">🎭</span><div class="exptl"><div class="expt"><span class="en">Shows — seated, free, all included</span><span class="ta">காட்சிகள் — அமர்ந்திருந்து, இலவசம், அனைத்தும் சேர்ந்தது</span></div><div class="exps"><span class="en">Wheelchair spaces at every performance</span><span class="ta">ஒவ்வொரு நிகழ்ச்சியிலும் சக்கர நாற்காலி இடங்கள்</span></div></div><span class="expc">▾</span></div>
+    <div class="expb"><ul>
+      <li><strong><span class="en">Ice Show</span><span class="ta">Ice Show (பனி காட்சி)</span></strong> — <span class="en">award-winning figure skating. Reserved wheelchair spaces.</span><span class="ta">விருது பெற்ற பனிச் சறுக்கல். சக்கர நாற்காலி இடங்கள் ஒதுக்கப்பட்டுள்ளன.</span></li>
+      <li><strong><span class="en">Spanish Arena Stunt Show</span><span class="ta">Spanish Arena</span></strong> — <span class="en">horses, acrobatics, 35 min, twice daily.</span><span class="ta">குதிரைகள், கலாபாஜி, 35 நிமிடம், நாளில் இரண்டு முறை.</span></li>
+      <li><strong>SNORRI 4D Cinema</strong> — <span class="en">new 2026, fully seated, immersive.</span><span class="ta">புதிய 2026, முழுவதும் அமர்ந்திருந்து.</span></li>
+      <li><strong><span class="en">Europa-Park Teatro (Italian area)</span><span class="ta">Teatro (இத்தாலிய பகுதி)</span></strong> — <span class="en">air-conditioned. Best rest on a hot afternoon.</span><span class="ta">குளிரூட்டப்பட்டது. வெப்பமான மதியம் ஓய்வெடுக்க சிறந்தது.</span></li>
+    </ul><p style="margin-top:8px"><span class="en">Check times on app first thing. Arrive 10 min early for a good seat.</span><span class="ta">காலையில் செயலியில் நேரங்கள் சரிபார்க்கவும். நல்ல இடம் பிடிக்க 10 நிமிடம் முன்பே வாருங்கள்.</span></p></div>
+  </div>
+
+  <div class="exp">
+    <div class="exph" onclick="xp(this)"><span class="expic">◻</span><div class="exptl"><div class="expt"><span class="en">Areas to avoid (cobblestones)</span><span class="ta">தவிர்க்க வேண்டிய பகுதிகள் (கூழாங்கல்)</span></div><div class="exps"><span class="en">Rough on joints and wheelchair wheels</span><span class="ta">மூட்டுகளுக்கும் சக்கரங்களுக்கும் கடினமானது</span></div></div><span class="expc">▾</span></div>
+    <div class="expb"><ul>
+      <li><span class="en">Swiss Valais village area</span><span class="ta">சுவிஸ் வாலே கிராம பகுதி</span></li>
+      <li><span class="en">Parts of the Spanish themed area</span><span class="ta">ஸ்பானிஷ் பகுதியின் சில பகுதிகள்</span></li>
+      <li><span class="en">Parts of the Irish themed area</span><span class="ta">ஐரிஷ் பகுதியின் சில பகுதிகள்</span></li>
+    </ul><p style="margin-top:8px"><span class="en">All attractions reachable via accessible alternative routes.</span><span class="ta">அனைத்து ஆர்வப்படுத்திகளும் மாற்று வழிகள் மூலம் அடையலாம்.</span></p></div>
+  </div>
+
+  <div class="exp">
+    <div class="exph" onclick="xp(this)"><span class="expic">🚻</span><div class="exptl"><div class="expt"><span class="en">Accessible toilets</span><span class="ta">அணுகக்கூடிய கழிவறைகள்</span></div><div class="exps"><span class="en">In every single themed area</span><span class="ta">ஒவ்வொரு தீம் பகுதியிலும்</span></div></div><span class="expc">▾</span></div>
+    <div class="expb"><p><span class="en">Main entrance · German Allee · Italian · French · Greek · Icelandic · Russian · Scandinavian · Spanish · Austrian. Never far away.</span><span class="ta">நுழைவாயில் · ஜெர்மன் · இத்தாலிய · பிரெஞ்சு · கிரேக்க · ஐஸ்லாந்திய · ரஷ்ய · ஸ்கேண்டினேவியன் · ஸ்பானிஷ் · ஆஸ்திரியன். எப்போதும் அருகில் உள்ளது.</span></p></div>
+  </div>
+</div>
+
+<!-- TIPS -->
+<div id="pg-tips" class="pg">
+  <div class="ey"><span class="en">Loose items on rides</span><span class="ta">சவாரிகளில் தளர்வான பொருட்கள்</span></div>
+  <div class="notice w"><strong><span class="en">Official rule.</span><span class="ta">அதிகாரப்பூர்வ விதி.</span></strong> <span class="en">Phones, cameras and keys must be stored before every ride. Staff enforce this. Objects at 130 km/h can seriously injure other riders.</span><span class="ta">தொலைபேசிகள், கேமராக்கள், சாவிகள் ஒவ்வொரு சவாரிக்கும் முன்பும் சேமிக்கவும். 130 கிமீ/மணியில் பொருட்கள் மற்ற சவாரியாளர்களை காயப்படுத்தலாம்.</span></div>
+
+  <div class="lg">
+    <div class="lic"><div class="lie">👓</div><div class="lin"><span class="en">Glasses</span><span class="ta">கண்ணாடி</span></div><div class="lif"><span class="en">Buy a strap before the trip (€2–3, any pharmacy). Glasses fly off on Silver Star and Voltron.</span><span class="ta">பயணத்திற்கு முன் கட்டு வாங்கவும் (€2–3). Silver Star மற்றும் Voltron-ல் கண்ணாடி பறந்துவிடும்.</span></div></div>
+    <div class="lic"><div class="lie">🧢</div><div class="lin"><span class="en">Hats</span><span class="ta">தொப்பிகள்</span></div><div class="lif"><span class="en">Hand to the mobility group before every fast ride. They hold the bags anyway.</span><span class="ta">ஒவ்வொரு வேக சவாரிக்கும் முன் முழங்கால் குழுவிடம் கொடுங்கள்.</span></div></div>
+    <div class="lic"><div class="lie">📱</div><div class="lin"><span class="en">Phone</span><span class="ta">தொலைபேசி</span></div><div class="lif"><span class="en">Voltron has free lockers at entrance (scan ticket). Other rides: zipped pocket only. No filming.</span><span class="ta">Voltron-ல் இலவச lockers. மற்றவை: ஜிப் பாக்கெட் மட்டும். படப்பிடிப்பு வேண்டாம்.</span></div></div>
+    <div class="lic"><div class="lie">🔑</div><div class="lin"><span class="en">Car keys</span><span class="ta">கார் சாவி</span></div><div class="lif"><span class="en">Zipped pocket at all times. Losing car keys ends the day. Highest priority item.</span><span class="ta">எப்போதும் ஜிப் பாக்கெட்டில். கார் சாவி தொலைந்தால் நாள் முடிந்துவிடும்.</span></div></div>
+    <div class="lic"><div class="lie">🎧</div><div class="lin"><span class="en">AirPods</span><span class="ta">ஏர்போட்</span></div><div class="lif"><span class="en">Case in a zipped pocket before every ride. Gone in seconds on anything fast.</span><span class="ta">ஒவ்வொரு சவாரிக்கும் முன் case ஜிப் பாக்கெட்டில்.</span></div></div>
+    <div class="lic"><div class="lie">📷</div><div class="lin"><span class="en">GoPro</span><span class="ta">கோப்ரோ</span></div><div class="lif"><span class="en">Head, wrist and selfie-stick mounts banned. Chest mount may be allowed — operator decides.</span><span class="ta">தலை, மணிக்கட்டு, selfie-stick தொகுக்கைகள் தடை. மார்பு தொகுக்கை அனுமதிக்கப்படலாம்.</span></div></div>
+  </div>
+  <div class="notice g"><strong><span class="en">Best system.</span><span class="ta">சிறந்த முறை.</span></strong> <span class="en">Mobility group holds backpack and loose items. Young guys carry only car key and phone in a zipped pocket.</span><span class="ta">முழங்கால் குழு பை மற்றும் பொருட்களை வைத்திருக்கும். இளைஞர்கள் ஜிப் பாக்கெட்டில் சாவி மற்றும் தொலைபேசி மட்டும்.</span></div>
+
+  <div class="hr"></div>
+  <div class="ey"><span class="en">Insider knowledge</span><span class="ta">உள்ளக அறிவு</span></div>
+
+  <div class="tip"><span class="tie">→</span><div><div class="tit"><span class="en">Go to the back of the park first</span><span class="ta">முதலில் பூங்காவின் பின்பகுதிக்கு செல்லுங்கள்</span></div><div class="tib"><span class="en">Everyone walks toward the entrance. Go opposite — Voltron, Wodan and Blue Fire at the back have near-zero queues at 09:00 while crowds build at the front.</span><span class="ta">எல்லோரும் நுழைவாயில் நோக்கி நடக்கிறார்கள். எதிர் திசையில் செல்லுங்கள் — Voltron, Wodan மற்றும் Blue Fire-க்கு 09:00-ல் கிட்டத்தட்ட வரிசையில்லை.</span></div></div></div>
+
+  <div class="tip"><span class="tie">→</span><div><div class="tit"><span class="en">Chain VirtualLine slots without stopping</span><span class="ta">நிறுத்தாமல் VirtualLine slots இணைக்கவும்</span></div><div class="tib"><span class="en">One slot at a time. The moment you scan in at a ride, book the next immediately. One phone manages all four tickets. Chain: Voltron → Wodan → Blue Fire → Voltron again.</span><span class="ta">ஒரு நேரத்தில் ஒரு slot மட்டும். scan செய்தவுடன் உடனே அடுத்தது பதிவு செய்யவும். ஒரு தொலைபேசியில் நான்கு டிக்கெட்களும். வரிசை: Voltron → Wodan → Blue Fire → Voltron.</span></div></div></div>
+
+  <div class="tip"><span class="tie">→</span><div><div class="tit"><span class="en">Monaco — the 2026 highlight</span><span class="ta">மொனாக்கோ — 2026 சிறப்பு</span></div><div class="tib"><span class="en"><strong>Prince Albert II's F1 car, Formula E car, Monte Carlo Casino, Mediterranean gardens.</strong> Beautiful for the whole group — especially the mobility group while young guys ride Silver Star.</span><span class="ta"><strong>இளவரசர் ஆல்பர்ட் II இன் F1 கார், Formula E கார், Monte Carlo கேசினோ, மத்தியதரைக்கடல் தோட்டங்கள்.</strong> இளைஞர்கள் Silver Star சவாரி செய்யும்போது முழங்கால் குழுவிற்கு சிறந்தது.</span></div></div></div>
+
+  <div class="tip"><span class="tie">→</span><div><div class="tit"><span class="en">12:00–14:00 is the quietest window</span><span class="ta">12:00–14:00 மிக அமைதியான நேரம்</span></div><div class="tib"><span class="en"><strong>Young guys: do not sit down at noon.</strong> Queues drop while crowds eat. Single rider on Wodan or Blue Fire near-zero. Most efficient ride window of the day.</span><span class="ta"><strong>இளைஞர்கள்: நண்பகலில் அமர வேண்டாம்.</strong> கூட்டம் சாப்பிடும்போது வரிசைகள் குறையும். Single rider கிட்டத்தட்ட சூன்யம்.</span></div></div></div>
+
+  <div class="tip"><span class="tie">→</span><div><div class="tit"><span class="en">After 17:00 the park empties</span><span class="ta">17:00 க்குப் பிறகு பூங்கா காலியாகிறது</span></div><div class="tib"><span class="en">Germans eat early and leave. Voltron and Silver Star reach near-zero queues — often the best conditions of the day. Reserve a final re-ride for this window.</span><span class="ta">ஜெர்மனியர்கள் விரைவில் செல்கிறார்கள். Voltron மற்றும் Silver Star கிட்டத்தட்ட வரிசையில்லை — நாளின் சிறந்த நேரம். கடைசி சவாரி இதற்காக சேமிக்கவும்.</span></div></div></div>
+
+  <div class="tip"><span class="tie">→</span><div><div class="tit"><span class="en">Food Loop — most distinctive restaurant</span><span class="ta">Food Loop — மிகவும் தனித்துவமான உணவகம்</span></div><div class="tib"><span class="en">Luxembourg area. Food arrives at your table via a miniature overhead roller coaster track. Perfect for the mobility group — fully seated, no queuing at a counter.</span><span class="ta">Luxembourg பகுதி. உணவு மேல்நிலை மினியேச்சர் ரோலர் கோஸ்டர் வழியாக மேஜைக்கு வருகிறது. முழங்கால் குழுவிற்கு சரியானது.</span></div></div></div>
+
+  <div class="tip"><span class="tie">→</span><div><div class="tit"><span class="en">Shopping delivered free to entrance</span><span class="ta">கடை பொருட்கள் நுழைவாயிலுக்கு இலவசம்</span></div><div class="tib"><span class="en">Buy anything before 15:30 and staff deliver to the main entrance at no cost. Collect after 17:30. No carrying shopping all day.</span><span class="ta">15:30க்கு முன் வாங்கிய எதுவும் நுழைவாயிலுக்கு இலவசமாக வழங்கப்படும். 17:30க்குப் பிறகு சேகரிக்கவும்.</span></div></div></div>
+
+  <div class="tip"><span class="tie">→</span><div><div class="tit"><span class="en">Pay parking inside the park</span><span class="ta">பூங்காவிற்கு உள்ளே வாகன கட்டணம் செலுத்துங்கள்</span></div><div class="tib"><span class="en">Do not queue at the exit barrier when tired. Pay at machines inside during the afternoon. Pre-bought online — scan code and drive straight out.</span><span class="ta">நாள் முடிவில் வெளியேற்ற இயந்திரத்தில் காத்திருக்க வேண்டாம். மதியம் உள்ளே செலுத்துங்கள்.</span></div></div></div>
+
+  <div class="tip"><span class="tie">→</span><div><div class="tit"><span class="en">Order food through the app</span><span class="ta">செயலி மூலம் உணவு ஆர்டர் செய்யுங்கள்</span></div><div class="tib"><span class="en">Pre-order at select restaurants in the app, pay in-app, collect at a set time. Mobility group stays seated while one person collects.</span><span class="ta">செயலியில் முன்பதிவு செய்யுங்கள், செலுத்துங்கள், நிர்ணயிக்கப்பட்ட நேரத்தில் சேகரிக்கவும். முழங்கால் குழு அமர்ந்திருக்கலாம்.</span></div></div></div>
+
+  <div class="hr"></div>
+  <div class="ey"><span class="en">Contacts</span><span class="ta">தொடர்பு</span></div>
+  <ul class="cl2">
+    <li><span class="cll"><span class="en">Wheelchair reservation</span><span class="ta">சக்கர நாற்காலி பதிவு</span></span><span class="clv">kontrolle-he@europapark.de</span></li>
+    <li><span class="cll"><span class="en">Park information</span><span class="ta">பூங்கா தகவல்</span></span><span class="clv">+49 7822 860-5679</span></li>
+    <li><span class="cll"><span class="en">Live wait times</span><span class="ta">நேரடி காத்திருப்பு</span></span><span class="clv">waitingtimes.app/europapark</span></li>
+    <li><span class="cll"><span class="en">Book tickets</span><span class="ta">டிக்கெட் பதிவு</span></span><span class="clv">tickets.europapark.de</span></li>
+    <li><span class="cll">GPS</span><span class="clv">Europa-Park-Straße 2, 77977 Rust</span></li>
+    <li><span class="cll"><span class="en">Route from Luzern</span><span class="ta">லூசர்னிலிருந்து வழி</span></span><span class="clv">A2 → Basel → A5 → exit 57b</span></li>
+  </ul>
+</div>
+<script>
+// LANGUAGE — core: toggle class on body
+function setLang(l, btn) {
+  document.querySelectorAll('.lb').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  document.body.className = 'lang-' + l;
+  try { localStorage.setItem('ep_lang', l); } catch(e) {}
+  tick_clock();
+}
+
+// TABS
+function goTab(n, btn) {
+  document.querySelectorAll('.pg').forEach(p => p.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('on'));
+  document.getElementById('pg-' + n).classList.add('on');
+  btn.classList.add('on');
+  window.scrollTo(0, 0);
+}
+
+// EXPANDABLE
+function xp(hdr) {
+  const c = hdr.parentElement;
+  const b = c.querySelector('.expb');
+  const o = c.classList.contains('open');
+  c.classList.toggle('open', !o);
+  b.style.display = o ? 'none' : 'block';
+}
+
+// PLAN TOGGLE
+function sp(id, idx, btn) {
+  btn.parentElement.querySelectorAll('.pb').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  const a = document.getElementById(id + '-a');
+  const x = document.getElementById(id + '-b');
+  if (idx === 0) { a.classList.add('on'); x.classList.remove('on'); }
+  else { x.classList.add('on'); a.classList.remove('on'); }
+}
+
+// CHECKLIST
+const TOT = { b: 13, p: 15 };
+function tick(li, s) {
+  li.classList.toggle('done');
+  if (navigator.vibrate) navigator.vibrate(8);
+  saveL(s);
+  progL(s);
+  const done = document.querySelectorAll('#' + s + 'l li.done').length;
+  const total = TOT[s];
+  if (done === total) {
+    const isTa = document.body.classList.contains('lang-ta');
+    showToast(isTa ? 'அனைத்தும் தயார்! ✓' : 'All done! ✓');
+  }
+}
+
+function showToast(msg) {
+  let t = document.getElementById('toast');
+  if (!t) {
+    t = document.createElement('div');
+    t.id = 'toast';
+    t.className = 'toast';
+    document.body.appendChild(t);
+  }
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove('show'), 1800);
+}
+function saveL(s) { try { localStorage.setItem('ep6_' + s, JSON.stringify(Array.from(document.querySelectorAll('#' + s + 'l li')).map(l => l.classList.contains('done')))); } catch(e) {} }
+function loadL(s) { try { const d = JSON.parse(localStorage.getItem('ep6_' + s) || '[]'); document.querySelectorAll('#' + s + 'l li').forEach((li, i) => { if (d[i]) li.classList.add('done'); }); progL(s); } catch(e) {} }
+function progL(s) {
+  const d = document.querySelectorAll('#' + s + 'l li.done').length;
+  const t = TOT[s];
+  const fill = document.getElementById('pf-' + s);
+  fill.style.width = (t ? d / t * 100 : 0) + '%';
+  fill.classList.toggle('complete', d === t);
+  document.getElementById('pc-' + s).textContent = d + ' / ' + t;
+}
+function rst(s) { if (!confirm('Reset?')) return; document.querySelectorAll('#' + s + 'l li').forEach(li => li.classList.remove('done')); try { localStorage.removeItem('ep6_' + s); } catch(e) {} progL(s); }
+
+// RIDE FILTER
+function fr(cat, btn) {
+  document.querySelectorAll('.fb').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('.rc').forEach(c => {
+    const cats = c.dataset.c || '';
+    c.classList.toggle('on', cat === 'all' || cats.includes(cat));
+  });
+}
+
+// CLOCK + PHASE
+const PHS = [
+  { f: 0,    t: 645,  cls: '',       en: 'Awaiting departure — leave Luzern at 06:45.', ta: 'புறப்படுவதற்கு காத்திருக்கிறோம் — 06:45-ல் கிளம்புங்கள்.' },
+  { f: 645,  t: 800,  cls: '',       en: 'Drive time — A2 toward Basel, then A5, exit 57b Rust.', ta: 'பயண நேரம் — A2 → பேசல் → A5 → 57b ரஸ்ட்.' },
+  { f: 800,  t: 900,  cls: '',       en: 'Almost there — drop mobility group at entrance first, then park.', ta: 'கிட்டத்தட்ட வந்துவிட்டோம் — முதலில் நுழைவாயிலில் இறக்கவும்.' },
+  { f: 900,  t: 910,  cls: 'urgent', en: 'Book Voltron VirtualLine now — before anything else!', ta: 'இப்போதே Voltron VirtualLine பதிவு செய்யுங்கள்!' },
+  { f: 910,  t: 930,  cls: 'open',   en: 'Head to Voletarium — everyone rides together first.', ta: 'Voletarium செல்லுங்கள் — முதலில் அனைவரும் சேர்ந்து சவாரி.' },
+  { f: 930,  t: 1130, cls: 'open',   en: 'Back of park — Voltron, Silver Star, Blue Fire.', ta: 'பூங்காவின் பின்பகுதி — Voltron, Silver Star, Blue Fire.' },
+  { f: 1130, t: 1200, cls: 'open',   en: 'Regroup — check in, book next VirtualLine slot.', ta: 'மீண்டும் சேர்க்கவும் — அடுத்த VirtualLine பதிவு செய்யவும்.' },
+  { f: 1200, t: 1330, cls: 'golden', en: 'Golden window — young guys ride now, mobility group rests.', ta: 'தங்க நேரம் — இளைஞர்கள் சவாரி, முழங்கால் குழு ஓய்வு.' },
+  { f: 1330, t: 1400, cls: 'open',   en: 'Regroup for lunch — Grand Prix EDventure together after.', ta: 'மதிய உணவிற்கு சேருங்கள் — Grand Prix EDventure சேர்ந்து.' },
+  { f: 1400, t: 1700, cls: 'open',   en: 'Afternoon — shows and group rides. Keep everyone together.', ta: 'மதியம் — காட்சிகள் மற்றும் குழு சவாரிகள். சேர்ந்திருங்கள்.' },
+  { f: 1700, t: 1900, cls: 'urgent', en: 'Final hour — near-zero queues on Voltron and Silver Star!', ta: 'கடைசி மணி நேரம் — Voltron மற்றும் Silver Star கிட்டத்தட்ட வரிசையில்லை!' },
+  { f: 1900, t: 2359, cls: '',       en: 'Park closed. Safe drive home — approx. 1h 50min.', ta: 'பூங்கா மூடப்பட்டது. பாதுகாப்பாக வீட்டிற்கு செல்லுங்கள்.' },
+];
+const CLKL = { open: 'park open', golden: 'golden window', urgent: 'act now' };
+const CLKL_TA = { open: 'பூங்கா திறந்துள்ளது', golden: 'தங்க நேரம்', urgent: 'இப்போதே!' };
+
+function tick_clock() {
+  const n = new Date(); const h = n.getHours(); const m = n.getMinutes(); const mins = h * 100 + m;
+  document.getElementById('clk').textContent = String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+  const ph = PHS.find(p => mins >= p.f && mins < p.t) || PHS[PHS.length - 1];
+  const el = document.getElementById('phase');
+  el.className = 'phase' + (ph.cls ? ' ' + ph.cls : '');
+  const isTa = document.body.classList.contains('lang-ta');
+  document.getElementById('ptxt').textContent = isTa ? ph.ta : ph.en;
+  document.getElementById('clkl').textContent = isTa ? (CLKL_TA[ph.cls] || '') : (CLKL[ph.cls] || '');
+}
+
+// SWIPE BETWEEN TABS
+(function() {
+  const order = ['today', 'prep', 'rides', 'access', 'tips'];
+  let touchStartX = 0, touchStartY = 0;
+  document.addEventListener('touchstart', e => {
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+  }, { passive: true });
+  document.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = e.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    const activePage = document.querySelector('.pg.on');
+    if (!activePage) return;
+    const currentId = activePage.id.replace('pg-', '');
+    let idx = order.indexOf(currentId);
+    if (idx === -1) return;
+    if (dx < 0 && idx < order.length - 1) idx++;
+    else if (dx > 0 && idx > 0) idx--;
+    else return;
+    const tabs = document.querySelectorAll('.tab');
+    goTab(order[idx], tabs[idx]);
+    if (navigator.vibrate) navigator.vibrate(5);
+  }, { passive: true });
+})();
+
+// SERVICE WORKER (PWA offline support)
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
+}
+
+// INIT
+(function() {
+  // Restore language
+  try {
+    const l = localStorage.getItem('ep_lang');
+    if (l === 'ta') {
+      document.body.className = 'lang-ta';
+      document.querySelectorAll('.lb').forEach(b => {
+        b.classList.toggle('on', b.textContent.trim() === 'தமிழ்');
+      });
+    }
+  } catch(e) {}
+  loadL('b');
+  loadL('p');
+  tick_clock();
+  setInterval(tick_clock, 30000);
+})();
+</script>
+</body>
+</html>
